@@ -25,3 +25,14 @@ jobs:
           chown -R builder .
           runuser -u builder -- env CARGO_TARGET_DIR="$PWD/target" bash -lc 'cd packaging/arch/tricolon && makepkg --nodeps -f'
       - run: namcap packaging/arch/tricolon/*.pkg.tar.zst
+  debian:
+    runs-on: ubuntu-latest
+    container: debian:stable-slim
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends ca-certificates curl gcc libc6-dev pkg-config dpkg-dev gzip
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: bash packaging/debian/build.sh 0.1.0
+      - run: |
+          apt-get install -y ./dist/debian/tricolon_*.deb
+          :3 --version
