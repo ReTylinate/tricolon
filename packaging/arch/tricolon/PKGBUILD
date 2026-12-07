@@ -1,0 +1,35 @@
+# Maintainer: ReTylinate <ReTylinate@users.noreply.github.com>
+pkgname=tricolon-git
+pkgver=r16.c9c770f
+pkgrel=1
+pkgdesc="The :3 command suite: code health, tree badges, network diagnostics"
+arch=('x86_64' 'aarch64')
+url="https://github.com/ReTylinate/cat"
+license=('MIT')
+depends=('glibc' 'gcc-libs')
+makedepends=('cargo' 'git')
+options=(!debug)
+# Override CAT_SRC to build from another clone.
+: "${CAT_SRC:=https://github.com/ReTylinate/cat.git}"
+source=("$pkgname::git+$CAT_SRC")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cd "$pkgname"
+    export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$srcdir/target}"
+    cargo build --release --locked
+}
+
+package() {
+    cd "$pkgname"
+    target_dir="${CARGO_TARGET_DIR:-$srcdir/target}"
+    install -Dm755 "$target_dir/release/tricolon" "$pkgdir/usr/bin/tricolon"
+    ln -s tricolon "$pkgdir/usr/bin/:3"
+    install -Dm644 docs/tricolon.1 "$pkgdir/usr/share/man/man1/:3.1"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

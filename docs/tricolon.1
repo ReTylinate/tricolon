@@ -1,0 +1,67 @@
+.TH ":3" 1 "cat 0.1.0" "User Commands"
+.SH NAME
+:3 \- the con-cat-enated command suite
+.SH SYNOPSIS
+.B :3
+[\fIFLAGS\fR] [\fIARGS\fR]
+.SH DESCRIPTION
+.B :3
+inspects code health, walks trees with health badges, probes network
+latency, and does very little useful work.
+.PP
+With no arguments it scans the current directory and reports whether the
+code works. With a file argument it scans only that file.
+.SH OPTIONS
+.TP
+.B \-\-tree \fI[TREE_ARGS]\fR
+Print a tree with health badges. Accepts
+.BR \-L ,
+.BR \-a ,
+.BR \-d ,
+.BR \-f ,
+.BR \-I ,
+.B \-\-dirsfirst
+and
+.BR \-C .
+.TP
+.BR \-c ", " \-\-uncat " [\fIURL\fR]"
+Test network latency. With a URL, only that host is contacted.
+.TP
+.B \-\-mirrors
+Include package mirrors. Only without a URL.
+.TP
+.B \-\-history
+Print past runs after the current one.
+.TP
+.BR \-u ", " \-\-useless
+ASCII chaos.
+.TP
+.BR \-ul ", " \-\-uselessless
+Describe health dramatically; with a file, only that file.
+.TP
+.BR \-p ", " \-\-permanent
+Persist the L/R to W filter. Requires \fB\-c \-u\fR.
+.TP
+.B \-\-json
+Machine-readable report.
+.TP
+.B \-\-offline
+Skip real network traffic.
+.TP
+.B \-\-filter
+Read stdin and apply the L/R to W filter.
+.SH EXIT STATUS
+.TP
+.B 0
+Healthy, or cat satisfied.
+.TP
+.B 1
+Findings or failed probes.
+.TP
+.B 2
+Usage error.
+.TP
+.B 3
+Nothing analyzable.
+.SH SEE ALSO
+.BR cat (1)

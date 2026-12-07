@@ -1,0 +1,27 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+  arch:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm rust gcc git bash tree libarchive python base-devel fakeroot namcap
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace
+      - run: cargo run -q -p tricolon -- --no-clippy --no-color .
+      - run: |
+          useradd -m builder || true
+          chown -R builder .
+          runuser -u builder -- env CARGO_TARGET_DIR="$PWD/target" bash -lc 'cd packaging/arch/tricolon && makepkg --nodeps -f'
+      - run: namcap packaging/arch/tricolon/*.pkg.tar.zst
