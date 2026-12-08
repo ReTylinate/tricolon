@@ -10,6 +10,7 @@ trap 'rm -rf "$work"' EXIT
 
 cd "$root"
 cargo build --release --locked -p tricolon
+bin="${CARGO_TARGET_DIR:-$root/target}/release"
 
 dir="$work/tricolon"
 mkdir -p "$dir/DEBIAN" "$dir/usr/bin" "$dir/usr/share/man/man1" "$dir/usr/share/doc/tricolon"
@@ -28,7 +29,7 @@ Description: the con-cat-enated code diagnostics suite (:3)
  and renders signal-scaled cat faces.
 EOF
 
-install -m755 target/release/tricolon "$dir/usr/bin/:3"
+install -m755 "$bin/tricolon" "$dir/usr/bin/:3"
 gzip -9c docs/tricolon.1 >"$dir/usr/share/man/man1/:3.1.gz"
 cp README.md "$dir/usr/share/doc/tricolon/README.md"
 
