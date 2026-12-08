@@ -36,3 +36,17 @@ jobs:
       - run: |
           apt-get install -y ./dist/debian/tricolon_*.deb
           :3 --version
+  msys2:
+    runs-on: windows-latest
+    continue-on-error: true
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MSYS
+          update: false
+          install: rust gcc git bash make
+      - uses: actions/checkout@v4
+      - run: cargo test --workspace
