@@ -1,0 +1,31 @@
+# Maintainer: ReTylinate <ReTylinate@users.noreply.github.com>
+pkgname=tricolon-git
+pkgver=r1.0000000
+pkgrel=1
+pkgdesc="the :3 command suite (MSYS2)"
+arch=('i686' 'x86_64')
+url="https://github.com/ReTylinate/tricolon"
+license=('MIT')
+makedepends=('rust' 'git')
+: "${TRI_SRC:=https://github.com/ReTylinate/tricolon.git}"
+source=("$pkgname::git+$TRI_SRC")
+sha256sums=('SKIP')
+
+pkgver() {
+    cd "$pkgname"
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+    cd "$pkgname"
+    export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$srcdir/target}"
+    cargo build --release --locked -p tricolon
+}
+
+package() {
+    cd "$pkgname"
+    target_dir="${CARGO_TARGET_DIR:-$srcdir/target}"
+    install -Dm755 "$target_dir/release/tricolon.exe" "$pkgdir/usr/bin/tricolon.exe"
+    ln -s tricolon.exe "$pkgdir/usr/bin/:3.exe"
+    install -Dm644 docs/tricolon.1 "$pkgdir/usr/share/man/man1/:3.1"
+}
