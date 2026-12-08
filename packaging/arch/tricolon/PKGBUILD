@@ -4,13 +4,13 @@ pkgver=r16.c9c770f
 pkgrel=1
 pkgdesc="The :3 command suite: code health, tree badges, network diagnostics"
 arch=('x86_64' 'aarch64')
-url="https://github.com/ReTylinate/cat"
+url="https://github.com/ReTylinate/tricolon"
 license=('MIT')
 depends=('glibc' 'gcc-libs')
 makedepends=('cargo' 'git')
 options=(!debug)
 # Override CAT_SRC to build from another clone.
-: "${CAT_SRC:=https://github.com/ReTylinate/cat.git}"
+: "${CAT_SRC:=https://github.com/ReTylinate/tricolon.git}"
 source=("$pkgname::git+$CAT_SRC")
 sha256sums=('SKIP')
 
@@ -22,7 +22,7 @@ pkgver() {
 build() {
     cd "$pkgname"
     export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$srcdir/target}"
-    cargo build --release --locked
+    cargo build --release --locked -p tricolon
 }
 
 package() {

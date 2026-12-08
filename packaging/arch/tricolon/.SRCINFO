@@ -1,8 +1,8 @@
 pkgbase = tricolon-git
 	pkgdesc = The :3 command suite: code health, tree badges, network diagnostics
-	pkgver = r6.892da1b
+	pkgver = r16.c9c770f
 	pkgrel = 1
-	url = https://github.com/ReTylinate/cat
+	url = https://github.com/ReTylinate/tricolon
 	arch = x86_64
 	arch = aarch64
 	license = MIT
@@ -11,7 +11,7 @@ pkgbase = tricolon-git
 	depends = glibc
 	depends = gcc-libs
 	options = !debug
-	source = tricolon-git::git+https://github.com/ReTylinate/cat.git
+	source = tricolon-git::git+https://github.com/ReTylinate/tricolon.git
 	sha256sums = SKIP
 
 pkgname = tricolon-git
