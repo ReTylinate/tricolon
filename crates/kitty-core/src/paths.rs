@@ -78,9 +78,10 @@ pub fn system_fish() -> Option<PathBuf> {
 pub fn which(name: &str) -> Option<PathBuf> {
     let path = std::env::var_os("PATH")?;
     for dir in std::env::split_paths(&path) {
-        let candidate = dir.join(name);
-        if is_executable(&candidate) {
-            return Some(candidate);
+        for candidate in [dir.join(name), dir.join(format!("{name}.exe"))] {
+            if is_executable(&candidate) {
+                return Some(candidate);
+            }
         }
     }
     None
